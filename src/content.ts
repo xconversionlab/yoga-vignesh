@@ -1,11 +1,11 @@
 import type { ContactConfig, JournalArticle, Offering, SiteContent } from './types';
 
-import heroRishikeshDawn from '@/assets/images/hero_rishikesh_dawn_1796639348070.jpg';
-import vigneshPortrait from '@/assets/images/vignesh_editorial_portrait_1796639350102.jpg';
-import shalaStonePhilosophy from '@/assets/images/shala_stone_philosophy_1796639350796.jpg';
-import hathaAsanaPractice from '@/assets/images/hatha_asana_practice_1796639351481.jpg';
-import pranayamaBreathStudy from '@/assets/images/pranayama_breath_study_1796639351438.jpg';
-import himalayanGangesDusk from '@/assets/images/himalayan_ganges_dusk_1796639351665.jpg';
+import heroRishikeshDawn from '@/assets/images/hero_rishikesh_dawn_1796639348070.webp';
+import vigneshPortrait from '@/assets/images/vignesh_editorial_portrait_1796639350102.webp';
+import shalaStonePhilosophy from '@/assets/images/shala_stone_philosophy_1796639350796.webp';
+import hathaAsanaPractice from '@/assets/images/hatha_asana_practice_1796639351481.webp';
+import pranayamaBreathStudy from '@/assets/images/pranayama_breath_study_1796639351438.webp';
+import himalayanGangesDusk from '@/assets/images/himalayan_ganges_dusk_1796639351665.webp';
 
 /**
  * ─────────────────────────────────────────────────────────────

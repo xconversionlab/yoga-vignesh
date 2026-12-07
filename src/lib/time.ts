@@ -10,33 +10,28 @@ export function formatArticleDate(iso: string): string {
 export const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const dayShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-/** Convert a 24h "HH:MM" class time from IST (UTC+5:30) to a target timezone. */
-export function convertFromIST(time: string, targetTz: string): {
+/** Convert the next occurrence of a weekly IST class using its actual date (including DST). */
+export function convertFromIST(time: string, targetTz: string, day = 0, now = new Date()): {
   time: string;
   dayShift: -1 | 0 | 1;
   dayName: string;
+  date: string;
 } {
   const [h, m] = time.split(':').map(Number);
-  // Anchored to a known Sunday so weekday math is deterministic.
-  const utc = new Date(Date.UTC(2026, 0, 4, h, m - 330));
-
-  const fmt = new Intl.DateTimeFormat('en-US', {
-    timeZone: targetTz,
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-    weekday: 'short',
+  const istNow = new Date(now.getTime() + 330 * 60000);
+  const tillDay = (day - istNow.getUTCDay() + 7) % 7;
+  let utc = new Date(Date.UTC(istNow.getUTCFullYear(), istNow.getUTCMonth(), istNow.getUTCDate() + tillDay, h, m - 330));
+  if (utc < now) utc = new Date(utc.getTime() + 7 * 86400000);
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: targetTz, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short',
   });
   const parts = fmt.formatToParts(utc);
   const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
-  const outTime = `${get('hour')}:${get('minute')}`;
-
-  const istFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short' });
-  const istIdx = dayShort.indexOf(istFmt.format(utc));
   const outIdx = dayShort.indexOf(get('weekday'));
-  const shift = ((outIdx - istIdx + 7) % 7) as -1 | 0 | 1;
-
-  return { time: outTime, dayShift: shift, dayName: get('weekday') };
+  const delta = (outIdx - day + 7) % 7;
+  const shift = delta === 1 ? 1 : delta === 6 ? -1 : 0;
+  return { time: `${get('hour')}:${get('minute')}`, dayShift: shift, dayName: get('weekday'), date: `${get('year')}-${get('month')}-${get('day')}` };
 }
 
 export function dayShiftLabel(shift: -1 | 0 | 1): string | null {

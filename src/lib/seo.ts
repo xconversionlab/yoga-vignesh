@@ -1,6 +1,6 @@
 import { content } from '@/content';
 
-export const siteUrl = content.site.url;
+export const siteUrl = typeof window !== 'undefined' ? window.location.origin : content.site.url;
 
 export interface PageMeta {
   title: string;
@@ -73,8 +73,13 @@ export function setMeta(path: string, custom?: Partial<PageMeta>) {
   upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
   upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.setAttribute('href', canonicalUrl);
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
+  }
+  canonical.setAttribute('href', canonicalUrl);
 }
 
 const ORG_SCHEMA = {

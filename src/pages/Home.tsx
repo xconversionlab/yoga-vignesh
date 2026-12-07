@@ -14,6 +14,7 @@ import {
 import { LUXURY_EASE } from '@/lib/motion';
 import BreathingTool from '@/components/BreathingTool';
 import Schedule from '@/components/Schedule';
+import DailyRitual from '@/components/DailyRitual';
 import { content } from '@/content';
 import usePageMeta from '@/hooks/usePageMeta';
 
@@ -39,7 +40,7 @@ export default function Home() {
       {/* ── 1. Full-Screen Cinematic Hero ────────────────────── */}
       <section
         ref={heroRef}
-        className="relative flex min-h-screen items-end overflow-hidden bg-forest-deep grain"
+        className="hero-sanctuary relative flex min-h-[100svh] items-end overflow-hidden bg-forest-deep grain"
       >
         {heroImgError ? (
           <div className="absolute inset-0">
@@ -51,6 +52,7 @@ export default function Home() {
             src={hero.image}
             alt="Stone and teakwood yoga terrace overlooking the Ganges valley at dawn in Rishikesh"
             loading="eager"
+            fetchPriority="high"
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setHeroImgError(true)}
@@ -61,7 +63,7 @@ export default function Home() {
 
         <motion.div
           style={{ opacity: heroOpacity }}
-          className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 pt-36 md:pb-28"
+          className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-24 pt-32 md:pb-28"
         >
           <Reveal y={14}>
             <p className="eyebrow text-sage-light">{hero.eyebrow}</p>
@@ -96,6 +98,10 @@ export default function Home() {
           </Reveal>
         </motion.div>
 
+        <div className="absolute right-8 top-28 z-10 hidden items-center gap-3 text-ivory/80 md:flex">
+          <span className="h-px w-10 bg-ivory/50" />
+          <span className="text-[10px] font-semibold uppercase tracking-widest2">30° N · Rishikesh, India</span>
+        </div>
         {/* Animated Scroll Indicator */}
         <div
           aria-hidden="true"
@@ -106,7 +112,7 @@ export default function Home() {
           </span>
           <motion.span
             animate={reduced ? undefined : { scaleY: [0.35, 1, 0.35], opacity: [0.4, 0.9, 0.4] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 2.6, repeat: 2, ease: 'easeInOut' }}
             className="h-10 w-px origin-top bg-ivory/60"
           />
         </div>
@@ -118,9 +124,10 @@ export default function Home() {
           <Reveal>
             <ImageBlock
               src={instructor.portrait}
-              alt="Portrait of Vignesh seated in quiet meditation in a sunlit Rishikesh shala"
+              alt="Illustrative portrait of a yoga practitioner seated in meditation"
               ratio="aspect-[3/4]"
             />
+            <p className="mt-3 text-xs text-charcoal-soft">Editorial concept imagery · instructor photograph pending</p>
           </Reveal>
 
           <div>
@@ -389,6 +396,8 @@ export default function Home() {
 
       {/* ── 7. Dynamic Weekly Class Schedule ─────────────────── */}
       <Schedule />
+
+      <DailyRitual />
 
       {/* ── 8. Guided Breathwork & Discovery Studio ──────────── */}
       <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">

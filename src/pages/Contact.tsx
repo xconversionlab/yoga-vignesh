@@ -114,9 +114,7 @@ export default function Contact() {
 
               {channels.length === 0 && (
                 <p className="mt-6 border border-forest/15 bg-ivory px-4 py-3 text-xs leading-relaxed text-charcoal-soft">
-                  Direct email and WhatsApp addresses have not been published in{' '}
-                  <code className="text-forest">src/content.ts</code> yet. You can compose and copy
-                  your message below.
+                  Direct contact details will be announced soon. You can prepare and copy your message below.
                 </p>
               )}
 

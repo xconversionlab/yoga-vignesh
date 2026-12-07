@@ -12,7 +12,7 @@ interface UsePageMetaOptions {
 }
 
 export default function usePageMeta(options?: UsePageMetaOptions) {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const customTitle = options?.customMeta?.title;
   const customDescription = options?.customMeta?.description;
   const customType = options?.customMeta?.type;
@@ -37,6 +37,19 @@ export default function usePageMeta(options?: UsePageMetaOptions) {
           }
         : undefined,
     );
-    window.scrollTo({ top: 0, behavior: 'auto' });
+
   }, [pathname, customTitle, customDescription, customType, articleTitle, articleDescription, articleDate]);
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    let id: string;
+    try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname, hash]);
 }

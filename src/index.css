@@ -75,3 +75,22 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* Editorial finish: quiet depth, responsive controls and visible focus. */
+.hero-sanctuary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(ellipse at 70% 18%, transparent 20%, rgba(11, 28, 24, .28) 100%);
+  pointer-events: none;
+}
+.ritual-contours {
+  background: repeating-radial-gradient(ellipse at 15% 65%, transparent 0 22px, rgba(24, 60, 50, .10) 23px 24px, transparent 25px 42px);
+  mask-image: linear-gradient(110deg, black, transparent 70%);
+}
+[id] { scroll-margin-top: 6rem; }
+:focus-visible { outline: 2px solid #a1a97a !important; outline-offset: 4px; }
+@media (max-width: 1023px) {
+  footer { padding-bottom: max(4rem, env(safe-area-inset-bottom)); }
+}

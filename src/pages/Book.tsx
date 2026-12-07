@@ -57,12 +57,10 @@ export default function Book() {
   const detectedTz = useMemo(localTimezone, []);
 
   const timezoneList = useMemo(() => {
-    if (TIMEZONE_OPTIONS.some((t) => t.value === detectedTz)) return TIMEZONE_OPTIONS;
-    return [
-      { value: detectedTz, label: `Local (${detectedTz.replace(/_/g, ' ')})` },
-      ...TIMEZONE_OPTIONS,
-    ];
-  }, [detectedTz]);
+    const requested = params.get('tz');
+    const values = [...new Set([detectedTz, requested].filter((v): v is string => Boolean(v)))];
+    return [...values.filter(v => !TIMEZONE_OPTIONS.some(t => t.value === v)).map(v => ({ value: v, label: v.replace(/_/g, ' ') })), ...TIMEZONE_OPTIONS];
+  }, [detectedTz, params]);
 
   const [step, setStep] = useState(1);
   const [practice, setPractice] = useState(
@@ -70,9 +68,9 @@ export default function Book() {
   );
   const [format, setFormat] = useState<'Online' | 'In person'>('Online');
   const [experienceLevel, setExperienceLevel] = useState(EXPERIENCE_LEVELS[0]);
-  const [date, setDate] = useState('');
+  const [date, setDate] = useState(params.get('date') ?? '');
   const [time, setTime] = useState(params.get('time') ?? '07:00');
-  const [timezone, setTimezone] = useState(detectedTz);
+  const [timezone, setTimezone] = useState(params.get('tz') ?? detectedTz);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -413,9 +411,7 @@ export default function Book() {
 
                     {!hasBookingChannel() && (
                       <div className="border border-forest/15 bg-ivory p-4 text-xs leading-relaxed text-charcoal-soft">
-                        Direct WhatsApp and email delivery channels are awaiting Vignesh’s verified
-                        contact details in <code className="text-forest">src/content.ts</code>. You
-                        can copy your formatted enquiry below and send it once published.
+                        Direct contact details will be announced soon. You can prepare and copy your enquiry for now. No enquiry has been sent.
                       </div>
                     )}
 

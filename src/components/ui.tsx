@@ -136,7 +136,7 @@ export function ActionButton({
     y.set(0);
   };
 
-  const cls = `inline-flex items-center justify-center gap-2.5 whitespace-nowrap shrink-0 px-7 py-3.5 min-h-[44px] text-[11px] font-semibold uppercase tracking-widest2 transition-colors duration-200 ease-soft ${
+  const cls = `inline-flex items-center justify-center gap-2.5 max-w-full min-w-0 px-5 sm:px-7 py-3.5 min-h-[44px] text-[11px] font-semibold uppercase tracking-widest2 transition-colors duration-200 ease-soft ${
     variantClasses[variant]
   } ${disabled ? 'opacity-40 pointer-events-none' : ''} ${className}`;
 
@@ -145,7 +145,7 @@ export function ActionButton({
       style={canMagnetize ? { x: springX, y: springY } : undefined}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="inline-flex items-center justify-center gap-2.5"
+      className="inline-flex max-w-full items-center justify-center gap-2.5 text-center"
     >
       {children}
     </motion.span>
@@ -242,11 +242,11 @@ export function ImageBlock({
 
   return (
     <motion.div
-      initial={reduced ? { opacity: 1 } : { opacity: 0.85, scale: 0.985 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={reduced ? { opacity: 1 } : { opacity: 0.85, clipPath: 'inset(3% 0 3% 0)' }}
+      whileInView={{ opacity: 1, clipPath: 'inset(0% 0 0% 0)' }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: reduced ? 0.01 : 0.85, ease: LUXURY_EASE }}
-      className={`group relative overflow-hidden bg-stone ${ratio} ${className}`}
+      className={`image-editorial group relative overflow-hidden bg-stone ${ratio} ${className}`}
     >
       {errored ? (
         <ImageFallback label={alt} />

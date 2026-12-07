@@ -28,10 +28,10 @@ export default function Schedule() {
 
   const byDay = useMemo(() => {
     return active
-      .map((c) => ({ ...c, converted: convertFromIST(c.time, tz) }))
+      .map((c) => ({ ...c, converted: convertFromIST(c.time, tz, c.day) }))
       .sort((a, b) => {
-        const d = a.day - b.day;
-        return d !== 0 ? d : a.time.localeCompare(b.time);
+        const d = a.converted.date.localeCompare(b.converted.date);
+        return d !== 0 ? d : a.converted.time.localeCompare(b.converted.time);
       });
   }, [active, tz]);
 
@@ -51,8 +51,7 @@ export default function Schedule() {
                 Live from Rishikesh, in your local time.
               </h2>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-ivory/75">
-                All group sessions originate live in {content.schedule.timezoneLabel}. Select your
-                city or discipline below to view converted times.
+                Explore an illustrative weekly timetable from {content.schedule.timezoneLabel}. Times and availability are subject to Vignesh’s confirmation. Select a timezone to preview local times.
               </p>
             </div>
 
@@ -105,13 +104,13 @@ export default function Schedule() {
 
         <div className="mt-10 grid gap-px bg-ivory/15 sm:grid-cols-2 lg:grid-cols-3">
           {dayNames.map((day, dayIdx) => {
-            const classes = byDay.filter((c) => c.day === dayIdx);
+            const classes = byDay.filter((c) => (c.day + c.converted.dayShift + 7) % 7 === dayIdx);
             return (
               <div key={day} className="flex flex-col justify-between bg-forest p-6 md:p-8">
                 <div>
                   <p className="eyebrow text-sage-light">{day}</p>
                   {classes.length === 0 ? (
-                    <p className="mt-5 text-sm text-ivory/60">Rest &amp; personal study</p>
+                    <p className="mt-5 text-sm text-ivory/60">No sessions listed</p>
                   ) : (
                     <ul className="mt-5 space-y-6">
                       {classes.map((c) => {
@@ -129,16 +128,16 @@ export default function Schedule() {
                                 {c.converted.time}
                               </p>
                               <span className="text-[11px] uppercase tracking-widest2 tabular-nums text-sage-light">
-                                {c.time} IST
+                                {dayNames[c.day].slice(0, 3)} {c.time} IST
                               </span>
                             </div>
                             <p className="mt-1 text-base font-medium text-ivory/95">{c.name}</p>
                             <p className="mt-1 text-[11px] uppercase tracking-widest2 text-ivory/70">
                               {c.duration} · {c.level}
-                              {shift ? ` · ${shift}` : ''}
+                              {shift ? ` · ${shift} local` : ''}
                             </p>
                             <Link
-                              to={`/book?practice=${encodeURIComponent(practiceQuery)}&time=${encodeURIComponent(c.converted.time)}`}
+                              to={`/book?practice=${encodeURIComponent(practiceQuery)}&time=${encodeURIComponent(c.converted.time)}&date=${c.converted.date}&tz=${encodeURIComponent(tz)}`}
                               className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest2 text-sage-light transition-colors hover:text-ivory"
                             >
                               Enquire <ArrowRight size={11} />
@@ -157,7 +156,7 @@ export default function Schedule() {
         <Reveal delay={150}>
           <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-ivory/75 sm:flex-row sm:items-center">
             <p>
-              Showing times in <span className="text-ivory">{tzLabel}</span>. Private 1-to-1
+              Next weekly occurrences shown in <span className="text-ivory">{tzLabel}</span>. Private 1-to-1
               sessions can also be scheduled outside group hours.
             </p>
             {tz !== detectedTz && (

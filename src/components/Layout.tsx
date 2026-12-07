@@ -1,6 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { content } from '@/content';
 import { LUXURY_EASE } from '@/lib/motion';
@@ -18,6 +18,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const readingProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 
   const solid = scrolled || open;
 
@@ -45,6 +47,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     return () => {
       document.body.style.overflow = '';
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const media = window.matchMedia('(min-width: 1024px)');
+    const closeOnDesktop = () => { if (media.matches) setOpen(false); };
+    media.addEventListener('change', closeOnDesktop);
+    return () => media.removeEventListener('change', closeOnDesktop);
   }, [open]);
 
   const showMobileStickyCta = scrolled && !open && location.pathname !== '/book';
@@ -132,6 +142,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               className={`inline-flex h-11 w-11 items-center justify-center lg:hidden ${
                 solid ? 'text-forest' : 'text-ivory'
               }`}
+              id="mobile-menu-toggle"
               onClick={() => setOpen(!open)}
               aria-expanded={open}
               aria-controls="mobile-nav-drawer"
@@ -141,6 +152,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </button>
           </div>
         </div>
+        <motion.div aria-hidden="true" className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-sage-deep" style={{ scaleX: reduced ? scrollYProgress : readingProgress }} />
       </header>
 
       {/* Animated Mobile Navigation Drawer */}
@@ -155,7 +167,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             animate={{ opacity: 1 }}
             exit={reduced ? { opacity: 0 } : { opacity: 0 }}
             transition={{ duration: reduced ? 0.01 : 0.3, ease: LUXURY_EASE }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-forest px-6 pb-10 pt-24 text-ivory lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-forest px-6 pb-10 pt-24 text-ivory lg:hidden"
           >
             <nav className="flex flex-col" aria-label="Mobile navigation">
               {[

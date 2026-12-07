@@ -27,10 +27,11 @@ export default function About() {
               </h2>
               <ImageBlock
                 src={instructor.portrait}
-                alt="Portrait of Vignesh in Rishikesh"
+                alt="Illustrative portrait of a yoga practitioner"
                 ratio="aspect-[3/4]"
                 className="mt-10 hidden md:block"
               />
+              <p className="mt-3 hidden text-xs text-charcoal-soft md:block">Editorial concept imagery · instructor photograph pending</p>
             </div>
           </Reveal>
 

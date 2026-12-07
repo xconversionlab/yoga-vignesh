@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import {
   Reveal,
@@ -17,7 +17,14 @@ import usePageMeta from '@/hooks/usePageMeta';
 export default function Practices() {
   usePageMeta();
   const { practices } = content;
-  const [studioTab, setStudioTab] = useState<'breathwork' | 'meditation'>('breathwork');
+  const [params] = useSearchParams();
+  const navigate = useNavigate();
+  const studioTab = params.get('studio') === 'meditation' ? 'meditation' : 'breathwork';
+  const setStudioTab = (value: 'breathwork' | 'meditation') => {
+    const next = new URLSearchParams(params);
+    next.set('studio', value);
+    navigate({ search: next.toString(), hash: '#studio' }, { replace: true, preventScrollReset: true });
+  };
 
   const scrollToPractice = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -130,7 +137,7 @@ export default function Practices() {
               </p>
 
               <div
-                className="mt-8 inline-flex border border-ivory/25 p-1"
+                className="mt-8 inline-flex max-w-full flex-wrap justify-center border border-ivory/25 p-1"
                 role="tablist"
                 aria-label="Practice studio mode"
               >
