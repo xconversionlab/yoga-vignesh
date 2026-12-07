@@ -1,7 +1,9 @@
 export type CtaLink = { label: string; href: string };
 
 export interface Credential {
+  code: string;
   title: string;
+  subtitle: string;
   detail: string;
 }
 
@@ -14,11 +16,14 @@ export interface Milestone {
 export interface Offering {
   id: string;
   name: string;
+  sanskrit: string;
   short: string;
   description: string;
+  focus: string;
   includes: string[];
   level: string;
   duration: string;
+  formats: string[];
   image: string;
 }
 
@@ -28,6 +33,8 @@ export interface Experience {
   short: string;
   description: string;
   format: string;
+  category: 'Online' | 'Rishikesh' | 'Hybrid';
+  rhythm: string;
   image: string;
 }
 
@@ -40,17 +47,28 @@ export interface UpcomingEvent {
   description: string;
 }
 
+export interface GuidedAudioTrack {
+  id: string;
+  title: string;
+  duration: string;
+  description: string;
+  src: string;
+}
+
 export interface ScheduleClass {
   id: string;
   day: number; // 0 = Sunday … 6 = Saturday
   time: string; // 24h IST, e.g. '07:00'
   name: string;
+  discipline: 'Hatha' | 'Meditation' | 'Breathwork';
   level: string;
+  duration: string;
   active: boolean;
 }
 
 export interface QuizOption {
   label: string;
+  note: string;
   weight: Record<string, number>;
 }
 
@@ -110,6 +128,7 @@ export interface SiteContent {
   instructor: {
     name: string;
     role: string;
+    location: string;
     shortBio: string;
     credentials: Credential[];
     portrait: string;
@@ -128,6 +147,7 @@ export interface SiteContent {
   practices: Offering[];
   experiences: Experience[];
   upcomingEvents: UpcomingEvent[];
+  guidedAudio: GuidedAudioTrack[];
   schedule: {
     timezoneLabel: string;
     classes: ScheduleClass[];

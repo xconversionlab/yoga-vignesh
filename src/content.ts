@@ -1,12 +1,19 @@
 import type { ContactConfig, JournalArticle, Offering, SiteContent } from './types';
 
+import heroRishikeshDawn from '@/assets/images/hero_rishikesh_dawn_1796639348070.jpg';
+import vigneshPortrait from '@/assets/images/vignesh_editorial_portrait_1796639350102.jpg';
+import shalaStonePhilosophy from '@/assets/images/shala_stone_philosophy_1796639350796.jpg';
+import hathaAsanaPractice from '@/assets/images/hatha_asana_practice_1796639351481.jpg';
+import pranayamaBreathStudy from '@/assets/images/pranayama_breath_study_1796639351438.jpg';
+import himalayanGangesDusk from '@/assets/images/himalayan_ganges_dusk_1796639351665.jpg';
+
 /**
  * ─────────────────────────────────────────────────────────────
- *  EDITABLE SITE CONTENT
+ *  CENTRALIZED SITE CONTENT & CONFIGURATION
  *
- *  Everything on the website — text, offerings, schedule,
- *  articles, FAQs, contact details — is edited here.
- *  Fields set to null (or empty arrays) are hidden gracefully.
+ *  All instructor details, programmes, schedules, editorial
+ *  copy, images, and contact channels live in this module.
+ *  Fields set to null (or empty arrays) are handled gracefully.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -14,164 +21,174 @@ export const content: SiteContent = {
   site: {
     name: 'Vignesh',
     title: 'Vignesh — Yoga & Wellness, Rishikesh',
-    tagline: 'Authentic Himalayan wisdom, taught for the modern world.',
+    tagline: 'Rooted in Rishikesh. Open to the world.',
     url: 'https://vigneshyoga.in',
     description:
-      'Vignesh is a 500-hour certified yoga instructor based in Rishikesh, India, offering yoga, meditation, breathwork and holistic wellness sessions to a global community.',
+      'Vignesh is a 500-hour certified yoga instructor in Rishikesh, India, offering classical hatha yoga, meditation, breathwork and personalized wellness worldwide.',
   },
 
   contact: {
-    email: null, // e.g. 'hello@vigneshyoga.in'
-    whatsapp: null, // e.g. '919876543210' (country code + number, digits only)
-    phoneDisplay: null, // e.g. '+91 98765 43210'
+    email: null, // Add verified email address, e.g. 'hello@vigneshyoga.in'
+    whatsapp: null, // Add digits-only country code + number, e.g. '919876543210'
+    phoneDisplay: null, // Add formatted display number, e.g. '+91 98765 43210'
     location: 'Rishikesh, Uttarakhand, India',
-    locationNote: 'Sessions are held in person in Rishikesh and online worldwide.',
+    locationNote: 'Teaching in person on the banks of the Ganges and live online across timezones.',
     social: {
-      instagram: null, // full URL
+      instagram: null, // Add verified full URL when available
       youtube: null,
       facebook: null,
-      spotify: null, // e.g. guided practice audio
+      spotify: null,
     },
   },
 
   hero: {
-    eyebrow: 'Rishikesh · Himalayan Foothills',
-    headline: 'Where the mountains teach\nwhat books cannot.',
+    eyebrow: 'Rishikesh · Himalayan Foothills · 500-Hour Certified',
+    headline: 'The art of returning\nto yourself.',
     subline:
-      'Yoga, meditation and holistic wellness — rooted in the lineage of the Himalayas, taught with clarity for contemporary life.',
+      'Rooted in Rishikesh. Open to the world. Classical hatha yoga, breathwork and meditation taught with quiet clarity for contemporary life.',
     ctaPrimary: { label: 'Book a Session', href: '/book' },
     ctaSecondary: { label: 'Explore Practices', href: '/practices' },
-    image:
-      'https://images.pexels.com/photos/1051838/pexels-photo-1051838.jpeg?auto=compress&cs=tinysrgb&w=2000',
+    image: heroRishikeshDawn,
   },
 
   instructor: {
     name: 'Vignesh',
-    role: 'Yoga & Meditation Teacher · 500-Hour RYT',
+    role: '500-Hour Certified Yoga Instructor',
+    location: 'Rishikesh, Uttarakhand, India',
     shortBio:
-      'I am a 500-hour certified yoga instructor, trained in Rishikesh, India — where the tradition I teach was formed. I currently teach in Rishikesh and work with students around the world through online practice.',
+      'Trained and living in Rishikesh — the traditional Himalayan home of yoga on the banks of the Ganges — Vignesh teaches classical asana, pranayama and contemplative stillness to students both beside the river and across global timezones.',
     credentials: [
       {
+        code: '01',
         title: '500-Hour Certification',
+        subtitle: 'Rishikesh, India',
         detail:
-          'Completed a 500-hour teacher training in Rishikesh, India — the traditional heartland of yoga on the banks of the Ganges.',
+          'Completed 500 hours of classical yoga teacher training in Rishikesh, encompassing hatha asana, pranayama, meditation, anatomy and yogic philosophy.',
       },
       {
-        title: 'Rooted in Rishikesh',
+        code: '02',
+        title: 'Rooted in the Source',
+        subtitle: 'Living Lineage',
         detail:
-          'I live and teach where I trained. My teaching is shaped daily by the place, the river, and the practice communities of the Himalayan foothills.',
+          'Remaining in Rishikesh after training, Vignesh teaches in the same river valley where the practice took shape — keeping instruction grounded, patient and unhurried.',
       },
       {
-        title: 'A Global Practice',
+        code: '03',
+        title: 'Personal Global Teaching',
+        subtitle: 'In Person & Live Online',
         detail:
-          'Alongside in-person teaching, I guide students across timezones through live online sessions — keeping the instruction personal, never diluted.',
+          'From private sanctuaries in Rishikesh to live one-to-one video sessions worldwide, every class adapts thoughtfully to the student in front of him.',
       },
     ],
-    portrait:
-      'https://images.pexels.com/photos/14252552/pexels-photo-14252552.jpeg?auto=compress&cs=tinysrgb&w=1200',
+    portrait: vigneshPortrait,
   },
 
   philosophy: {
     quote:
-      'The practice is not an escape from life. It is a return to it — with steadier breath and a quieter mind.',
+      'Practice is not an escape from life. It is the quiet discipline of returning to it with steadier breath.',
     body: [
-      'My teaching begins with the classics: breath, attention, and the patient discipline of asana as they were handed down in Rishikesh. From there, we adapt — to your body, your schedule, and the realities of modern life.',
-      'I believe authentic yoga is not performance. It is a quiet, repeatable practice that fits into ordinary days and slowly changes them.',
+      'Authentic yoga begins long before flexibility or posture. It starts with attention: how you inhabit a breath, how you meet resistance, and how you carry steadiness off the mat into ordinary mornings.',
+      'My work bridges classical Himalayan instruction with the rhythms of modern living — unhurried, precise, and free of theatrical performance.',
     ],
-    image:
-      'https://images.pexels.com/photos/32585401/pexels-photo-32585401.jpeg?auto=compress&cs=tinysrgb&w=1400',
+    image: shalaStonePhilosophy,
   },
 
   journey: {
     intro:
-      'I came to Rishikesh the way many do — as a student with questions. I stayed the way few do: as a teacher, in the place where I learned.',
+      'I arrived in Rishikesh as a student with questions, and chose to stay where the answers unfold slowly — through daily practice beside the river.',
     milestones: [
       {
-        year: 'The Beginning',
-        title: 'A Student First',
-        body: 'Like most teachers, I began on the mat — learning what a steady breath and an honest practice could do for a restless mind.',
+        year: 'Foundation',
+        title: 'Beginning as a Student',
+        body: 'Like every lasting practice, mine began simply on the mat — discovering how deliberate breath and physical discipline quiet a restless mind.',
       },
       {
         year: 'Rishikesh',
-        title: 'Training in the Tradition',
-        body: 'I completed my 500-hour teacher training in Rishikesh, India — studying asana, pranayama, meditation, anatomy and yoga philosophy in the tradition of the Himalayan foothills.',
+        title: '500 Hours in the Himalayan Foothills',
+        body: 'In Rishikesh, I completed 500 hours of intensive teacher training in classical hatha yoga, pranayama, meditation, functional anatomy and traditional philosophy.',
       },
       {
-        year: 'Today',
+        year: 'Present Day',
         title: 'Teaching Where I Learned',
-        body: 'I now teach in Rishikesh and online, guiding private students, group classes and intensive practice — carrying the same instruction forward, at the pace each student needs.',
+        body: 'I continue to live and teach in Rishikesh while guiding private students and small groups around the world — carrying forward the patience of the tradition.',
       },
     ],
-    image:
-      'https://images.pexels.com/photos/36123978/pexels-photo-36123978.jpeg?auto=compress&cs=tinysrgb&w=1400',
-    portrait:
-      'https://images.pexels.com/photos/9225402/pexels-photo-9225402.jpeg?auto=compress&cs=tinysrgb&w=900',
+    image: himalayanGangesDusk,
+    portrait: shalaStonePhilosophy,
   },
 
   practices: [
     {
       id: 'yoga',
       name: 'Yoga Asana',
-      short: 'Classical hatha-based practice, adapted with precision to your body.',
+      sanskrit: 'Hatha · Alignment',
+      short: 'Classical posture practice shaped with anatomical precision around your body.',
       description:
-        'Grounded in classical hatha yoga as I trained in Rishikesh, these sessions build strength, mobility and steadiness of attention. Sequences are adapted to your level — from first posture to refined practice.',
+        'Grounded in the classical hatha tradition of Rishikesh, sessions develop functional strength, joint mobility and quiet concentration. Sequences evolve progressively around your structure rather than forcing your body into an abstract ideal.',
+      focus: 'Strength, spinal space & mindful alignment',
       includes: [
-        'Guided asana with careful, individual alignment',
-        'Classical sequences adapted to your level',
-        'Balance of strength, flexibility and rest',
+        'Guided classical hatha sequences tailored to your structure',
+        'Measured breath-to-movement pacing without rush',
+        'Individual posture adjustments and restorative closing',
       ],
       level: 'All levels',
       duration: '60–90 minutes',
-      image:
-        'https://images.pexels.com/photos/13849259/pexels-photo-13849259.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      formats: ['Private', 'Live Online', 'Rishikesh'],
+      image: hathaAsanaPractice,
     },
     {
       id: 'meditation',
       name: 'Meditation',
-      short: 'Attention training in the quiet tradition of the Himalayas.',
+      sanskrit: 'Dhyana · Stillness',
+      short: 'Contemplative attention training rooted in Himalayan stillness.',
       description:
-        'Guided meditation rooted in the contemplative traditions of the Himalayan foothills. You will learn to sit steadily, work with attention, and carry stillness off the cushion and into the day.',
+        'Unforced meditation methods drawn from traditional yogic contemplation. Rather than fighting thought, you learn comfortable seated posture, breath-anchored focus, and practical ways to bring steadiness into daily hours.',
+      focus: 'Mental clarity, presence & nervous-system rest',
       includes: [
-        'Guided and silent sitting practice',
-        'Breath-anchored attention training',
-        'Practical methods for daily life',
+        'Foundational seated posture and ergonomic support',
+        'Breath-anchored concentration and silent observation',
+        'Sustainable habits for a consistent daily sit',
       ],
       level: 'All levels',
       duration: '30–60 minutes',
-      image:
-        'https://images.pexels.com/photos/3820384/pexels-photo-3820384.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      formats: ['Private', 'Small Group', 'Live Online'],
+      image: vigneshPortrait,
     },
     {
       id: 'breathwork',
       name: 'Breathwork · Pranayama',
-      short: 'Classical pranayama — the oldest and most portable practice.',
+      sanskrit: 'Pranayama · Vitality',
+      short: 'Classical breath regulation — measured, progressive and deeply restorative.',
       description:
-        'Pranayama is the bridge between body and mind. Sessions teach classical breathing practices from the tradition I trained in — measured, safe and progressive, with nothing left to guesswork.',
+        'In yogic tradition, pranayama bridges physical posture and mental quiet. Sessions introduce foundational breath awareness, balanced ratios and classical techniques taught safely, step by step.',
+      focus: 'Breath capacity, calm focus & autonomic balance',
       includes: [
-        'Classical pranayama techniques, taught progressively',
-        'Breath awareness and rhythm training',
-        'Practices for energy, calm and sleep',
+        'Diaphragmatic mechanics and subtle breath awareness',
+        'Progressive classical pranayama ratios tailored to you',
+        'Evening practices for rest and morning practices for clarity',
       ],
       level: 'All levels',
       duration: '30–45 minutes',
-      image:
-        'https://images.pexels.com/photos/8981298/pexels-photo-8981298.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      formats: ['Private', 'Workshop', 'Live Online'],
+      image: pranayamaBreathStudy,
     },
     {
       id: 'wellness',
       name: 'Personalized Wellness',
-      short: 'A personal practice designed around your life, not a template.',
+      sanskrit: 'Sadhana · Integration',
+      short: 'A bespoke practice architecture designed around your real schedule and aims.',
       description:
-        'A one-to-one consultation and a complete personal practice — asana, breath and meditation designed around your body, schedule and aims, then refined as you progress.',
+        'Beginning with an unhurried one-to-one consultation, we build a cohesive personal practice combining posture, breathwork and meditation — calibrated to your energy, travel, work demands and evolving progress.',
+      focus: 'Custom sequence design & ongoing mentorship',
       includes: [
-        'A personal consultation and practice design',
-        'Integrated asana, breathwork and meditation',
-        'Ongoing review and refinement',
+        'Comprehensive one-to-one intake and movement assessment',
+        'Integrated sequence across asana, pranayama and stillness',
+        'Periodic refinements as your life and seasons shift',
       ],
       level: 'By consultation',
       duration: 'Ongoing',
-      image:
-        'https://images.pexels.com/photos/39031139/pexels-photo-39031139.jpeg?auto=compress&cs=tinysrgb&w=1200',
+      formats: ['One-to-One', 'Online & Rishikesh'],
+      image: shalaStonePhilosophy,
     },
   ] satisfies Offering[],
 
@@ -179,56 +196,108 @@ export const content: SiteContent = {
     {
       id: 'private',
       name: 'Private Sessions',
-      short: 'One-to-one teaching, in person in Rishikesh or live online.',
+      short: 'Unhurried one-to-one instruction calibrated entirely to you.',
       description:
-        'Individual instruction shaped entirely around you — your level, your questions, your pace. Private sessions are the fastest way to deepen a practice.',
-      format: 'In person in Rishikesh · Online',
-      image:
-        'https://images.pexels.com/photos/4708392/pexels-photo-4708392.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        'Individual sessions held in person in Rishikesh or live over video. Every posture, breath ratio and rest period responds directly to how you arrive that day.',
+      format: 'Rishikesh · Live Online',
+      category: 'Hybrid',
+      rhythm: 'Single sessions or weekly cadence',
+      image: hathaAsanaPractice,
     },
     {
       id: 'online',
-      name: 'Online Classes',
-      short: 'Live, personal online sessions for a global practice.',
+      name: 'Live Online Classes',
+      short: 'Real-time guidance across timezones — intimate, never pre-recorded.',
       description:
-        'Live video sessions with real-time guidance and correction — the same teaching, wherever you are. No recordings-only, no crowds.',
-      format: 'Online · Live',
-      image:
-        'https://images.pexels.com/photos/32298479/pexels-photo-32298479.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        'Join live from your own home with direct verbal cueing, visual posture feedback and genuine conversation before and after practice.',
+      format: 'Online · Global Timezones',
+      category: 'Online',
+      rhythm: 'Scheduled weekly in IST',
+      image: pranayamaBreathStudy,
     },
     {
       id: 'workshops',
-      name: 'Workshops',
-      short: 'Focused intensives on single aspects of practice.',
+      name: 'Focused Workshops',
+      short: 'Extended study into single pillars of practice.',
       description:
-        'Half-day and full-day workshops on focused themes — alignment, pranayama, meditation foundations. Scheduled in Rishikesh and online.',
-      format: 'In Rishikesh · Online',
-      image:
-        'https://images.pexels.com/photos/14203457/pexels-photo-14203457.jpeg?auto=compress&cs=tinysrgb&w=1200',
+        'Half-day or multi-session thematic intensives exploring pranayama foundations, spinal mobility or contemplative sitting without haste.',
+      format: 'Rishikesh · Online',
+      category: 'Hybrid',
+      rhythm: 'Seasonal & private group requests',
+      image: shalaStonePhilosophy,
     },
     {
       id: 'retreats',
-      name: 'Retreats',
-      short: 'Immersive practice in the Himalayan foothills.',
+      name: 'Himalayan Immersions',
+      short: 'Quiet multi-day practice beside the Ganges in Rishikesh.',
       description:
-        'Multi-day immersions in Rishikesh — morning practice beside the Ganges, philosophy, silence, and the rhythms of the place where I trained.',
+        'Small-scale immersions shaped by morning river air, disciplined practice, stillness and unhurried dialogue in the foothills where Vignesh trained.',
       format: 'Rishikesh, India',
-      image:
-        'https://images.pexels.com/photos/41453957/pexels-photo-41453957.jpeg?auto=compress&cs=tinysrgb&w=1400',
+      category: 'Rishikesh',
+      rhythm: 'By seasonal enquiry',
+      image: himalayanGangesDusk,
     },
   ],
 
-  // Upcoming retreats and workshops. Leave empty to hide the section.
+  // Add verified upcoming retreats or workshops here when dates are confirmed.
   upcomingEvents: [],
+
+  // Add verified audio recording URLs here when recordings are published.
+  guidedAudio: [],
 
   schedule: {
     timezoneLabel: 'IST (GMT+5:30)',
-    // Times are in 24h local Rishikesh time (IST). Set 'active: false' to hide a class.
     classes: [
-      { id: 'morning-hatha', day: 1, time: '07:00', name: 'Morning Hatha Yoga', level: 'All levels', active: true },
-      { id: 'evening-hatha', day: 2, time: '17:30', name: 'Evening Hatha Yoga', level: 'All levels', active: true },
-      { id: 'meditation', day: 3, time: '18:30', name: 'Guided Meditation', level: 'All levels', active: true },
-      { id: 'pranayama', day: 5, time: '07:00', name: 'Pranayama & Breath', level: 'All levels', active: true },
+      {
+        id: 'morning-hatha',
+        day: 1,
+        time: '07:00',
+        name: 'Morning Hatha Yoga',
+        discipline: 'Hatha',
+        level: 'All levels',
+        duration: '75 min',
+        active: true,
+      },
+      {
+        id: 'evening-hatha',
+        day: 2,
+        time: '17:30',
+        name: 'Evening Hatha & Unwind',
+        discipline: 'Hatha',
+        level: 'All levels',
+        duration: '60 min',
+        active: true,
+      },
+      {
+        id: 'meditation',
+        day: 3,
+        time: '18:30',
+        name: 'Guided Meditation',
+        discipline: 'Meditation',
+        level: 'All levels',
+        duration: '45 min',
+        active: true,
+      },
+      {
+        id: 'pranayama',
+        day: 5,
+        time: '07:00',
+        name: 'Pranayama & Breath',
+        discipline: 'Breathwork',
+        level: 'All levels',
+        duration: '45 min',
+        active: true,
+      },
+      {
+        id: 'saturday-sadhana',
+        day: 6,
+        time: '08:00',
+        name: 'Classical Hatha & Stillness',
+        discipline: 'Hatha',
+        level: 'All levels',
+        duration: '90 min',
+        active: true,
+      },
     ],
   },
 
@@ -237,28 +306,68 @@ export const content: SiteContent = {
       id: 'aim',
       question: 'What is drawing you to practice right now?',
       options: [
-        { label: 'Strength and mobility in my body', weight: { yoga: 2 } },
-        { label: 'A quieter, steadier mind', weight: { meditation: 2 } },
-        { label: 'Better breathing and energy', weight: { breathwork: 2 } },
-        { label: 'Everything, thoughtfully arranged', weight: { wellness: 2 } },
+        {
+          label: 'Strength, posture and physical ease',
+          note: 'Rebuilding mobility and steady body awareness',
+          weight: { yoga: 2 },
+        },
+        {
+          label: 'A quieter, more focused mind',
+          note: 'Stepping out of constant mental noise',
+          weight: { meditation: 2 },
+        },
+        {
+          label: 'Deeper breathing and calm energy',
+          note: 'Learning to regulate breath and rest',
+          weight: { breathwork: 2 },
+        },
+        {
+          label: 'A complete personal routine',
+          note: 'Combining posture, breath and stillness coherently',
+          weight: { wellness: 2 },
+        },
       ],
     },
     {
       id: 'experience',
-      question: 'How would you describe your experience?',
+      question: 'How would you describe your current rhythm?',
       options: [
-        { label: 'Completely new', weight: { yoga: 1, wellness: 1 } },
-        { label: 'Some yoga, occasionally', weight: { yoga: 1, breathwork: 1 } },
-        { label: 'A regular practice, wanting depth', weight: { meditation: 1, wellness: 1 } },
+        {
+          label: 'Completely new to yoga',
+          note: 'Looking for clear, unintimidating foundations',
+          weight: { yoga: 1, wellness: 1 },
+        },
+        {
+          label: 'Occasional classes or self-practice',
+          note: 'Ready for more intentional technique',
+          weight: { yoga: 1, breathwork: 1 },
+        },
+        {
+          label: 'Regular practitioner seeking depth',
+          note: 'Moving beyond physical choreography',
+          weight: { meditation: 1, wellness: 1 },
+        },
       ],
     },
     {
       id: 'format',
-      question: 'How would you prefer to learn?',
+      question: 'How do you learn best?',
       options: [
-        { label: 'One-to-one, tailored to me', weight: { wellness: 2 } },
-        { label: 'A steady class rhythm', weight: { yoga: 1, meditation: 1 } },
-        { label: 'A focused technique to master', weight: { breathwork: 2 } },
+        {
+          label: 'One-to-one guidance shaped to my schedule',
+          note: 'Direct personal adaptation and feedback',
+          weight: { wellness: 2 },
+        },
+        {
+          label: 'A steady weekly class rhythm',
+          note: 'Consistent shared structure across weeks',
+          weight: { yoga: 1, meditation: 1 },
+        },
+        {
+          label: 'Mastering one quiet, portable skill',
+          note: 'Something you can practice anywhere in minutes',
+          weight: { breathwork: 2 },
+        },
       ],
     },
   ],
@@ -270,10 +379,9 @@ export const content: SiteContent = {
       excerpt:
         'Every tradition needs a place. For yoga, it is a town on the Ganges where the practice was kept alive for centuries — and where I trained.',
       date: '2026-11-18',
-      readingTime: '4 min',
+      readingTime: '4 min read',
       category: 'Tradition',
-      image:
-        'https://images.pexels.com/photos/15196909/pexels-photo-15196909.jpeg?auto=compress&cs=tinysrgb&w=1400',
+      image: himalayanGangesDusk,
       body: [
         'Rishikesh is not a metaphor. It is a real town on the banks of the Ganges, in the foothills of the Himalayas, where for centuries practitioners have come to study, argue, sit, and teach. When people ask why I trained here rather than anywhere else, the honest answer is that the place teaches alongside you.',
         'A practice learned in a city studio is the same practice — the postures do not change. But something about learning beside the river, in the town where the tradition was carried forward, gives you a different sense of scale. You are studying something older than you, and it shows.',
@@ -286,10 +394,9 @@ export const content: SiteContent = {
       excerpt:
         'In the classical tradition, the breath is not an accessory to the pose. It is the practice — and the pose is what happens while you breathe.',
       date: '2026-10-02',
-      readingTime: '3 min',
+      readingTime: '3 min read',
       category: 'Practice',
-      image:
-        'https://images.pexels.com/photos/8981298/pexels-photo-8981298.jpeg?auto=compress&cs=tinysrgb&w=1400',
+      image: pranayamaBreathStudy,
       body: [
         'Most students arrive thinking yoga is about shapes. It is a reasonable assumption — from the outside, that is what is visible. But in the tradition I trained in, the breath comes first, and the posture is placed inside the breath like a stone set in water.',
         'This changes how you practice. A posture held with a strained breath is not yoga, however impressive it looks. A modest posture held with a long, even breath is.',
@@ -302,10 +409,9 @@ export const content: SiteContent = {
       excerpt:
         'The most useful practice is not the dramatic one. It is the one you can repeat on a Tuesday, between obligations, without ceremony.',
       date: '2026-08-21',
-      readingTime: '4 min',
+      readingTime: '4 min read',
       category: 'Wellness',
-      image:
-        'https://images.pexels.com/photos/14203457/pexels-photo-14203457.jpeg?auto=compress&cs=tinysrgb&w=1400',
+      image: shalaStonePhilosophy,
       body: [
         'There is a version of wellness that requires your life to be different first — more time, more quiet, more retreat. I have rarely found that version useful. Most people I teach have jobs, families, commutes and noise.',
         'So we design practices for the life you actually have. Fifteen honest minutes repeated daily outperforms a heroic hour attempted twice. This is not a compromise of the tradition; in the classical texts, repetition — abhyasa — is the practice.',
@@ -316,29 +422,29 @@ export const content: SiteContent = {
 
   faqs: [
     {
-      question: 'Do I need experience to begin?',
+      question: 'Do I need prior yoga or meditation experience to begin?',
       answer:
-        'None. Beginners are welcome in every practice I teach, and sessions are adapted carefully to where you actually are — not where a class average says you should be.',
+        'None. Beginners are welcome in every practice I teach, and sessions are adapted carefully to where your body and attention are today — never to an arbitrary class standard.',
     },
     {
-      question: 'How do online sessions work?',
+      question: 'How do live online sessions work across timezones?',
       answer:
-        'Online sessions are live, one-to-one or small group, over video. You will need space for a mat, a stable connection, and a camera positioned so I can see your full practice area. Guidance and correction happen in real time.',
+        'Online sessions are conducted live over video, one-to-one or in small groups. You only need space for a mat, a steady connection, and a camera angled so I can see your full posture for real-time guidance.',
     },
     {
-      question: 'What should I bring to an in-person session?',
+      question: 'What should I prepare for an in-person session in Rishikesh?',
       answer:
-        'Comfortable clothing you can move in, and a mat if you have one. Everything else is provided. Come on an empty stomach or having eaten lightly two hours before practice.',
+        'Wear comfortable clothing that lets you breathe and move freely, and bring a mat if you have one. Practice on an empty stomach or at least two hours after a light meal.',
     },
     {
-      question: 'Is a booking enquiry a confirmed reservation?',
+      question: 'Does submitting a booking enquiry confirm my session immediately?',
       answer:
-        'No. Submitting the booking form sends me an enquiry with your preferences. I will reply personally to confirm the time and share payment and joining details. Nothing is reserved until we have confirmed by message.',
+        'No. Sending an enquiry shares your preferred practice, format and schedule window directly with Vignesh. Nothing is reserved or charged until he replies personally to confirm a time.',
     },
     {
-      question: 'Can I practice if I have an injury or health condition?',
+      question: 'Can sessions be adapted for injuries or stiffness?',
       answer:
-        'In most cases, yes — with adaptations. Please mention any injury or condition in your enquiry so the session can be prepared properly, and consult your doctor where appropriate.',
+        'Yes, in most situations with thoughtful modification. Please note any injuries, surgeries or medical considerations in your enquiry and consult your physician when appropriate.',
     },
   ],
 };

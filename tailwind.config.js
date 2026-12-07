@@ -9,6 +9,10 @@ export default {
           soft: '#FBFAF6',
           deep: '#EFECE2',
         },
+        stone: {
+          DEFAULT: '#E5E0D5',
+          warm: '#D7D0C1',
+        },
         forest: {
           DEFAULT: '#183C32',
           deep: '#0F2A22',
@@ -18,15 +22,15 @@ export default {
         sage: {
           light: '#C9D2C5',
           DEFAULT: '#9AAE9A',
-          deep: '#6E8472',
+          deep: '#455B4A',
         },
         charcoal: {
           DEFAULT: '#262625',
-          soft: '#4A4A46',
+          soft: '#484843',
         },
         clay: {
-          DEFAULT: '#B08968',
-          deep: '#8C6A4F',
+          DEFAULT: '#A17755',
+          deep: '#7D5A3D',
         },
       },
       fontFamily: {
@@ -34,11 +38,11 @@ export default {
         body: ['Manrope', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
-        widest2: '0.22em',
-        widest3: '0.32em',
+        widest2: '0.2em',
+        widest3: '0.28em',
       },
       transitionTimingFunction: {
-        soft: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        soft: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

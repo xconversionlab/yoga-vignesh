@@ -28,6 +28,21 @@
   <url>
     <loc>https://vigneshyoga.in/journal</loc>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigneshyoga.in/journal/why-rishikesh</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigneshyoga.in/journal/breath-before-posture</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigneshyoga.in/journal/practice-in-ordinary-days</loc>
+    <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>

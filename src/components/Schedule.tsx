@@ -1,12 +1,30 @@
 import { useMemo, useState } from 'react';
-import { Globe2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Globe2 } from 'lucide-react';
 import { Reveal, SectionLabel } from '@/components/ui';
 import { content } from '@/content';
 import { convertFromIST, dayNames, TIMEZONE_OPTIONS, localTimezone, dayShiftLabel } from '@/lib/time';
 
+type DisciplineFilter = 'All' | 'Hatha' | 'Meditation' | 'Breathwork';
+
 export default function Schedule() {
-  const [tz, setTz] = useState(localTimezone());
-  const active = content.schedule.classes.filter((c) => c.active);
+  const detectedTz = useMemo(localTimezone, []);
+  const [tz, setTz] = useState(detectedTz);
+  const [discipline, setDiscipline] = useState<DisciplineFilter>('All');
+
+  const timezoneList = useMemo(() => {
+    if (TIMEZONE_OPTIONS.some((t) => t.value === detectedTz)) return TIMEZONE_OPTIONS;
+    return [
+      { value: detectedTz, label: `Local (${detectedTz.replace(/_/g, ' ')})` },
+      ...TIMEZONE_OPTIONS,
+    ];
+  }, [detectedTz]);
+
+  const active = useMemo(() => {
+    return content.schedule.classes.filter(
+      (c) => c.active && (discipline === 'All' || c.discipline === discipline),
+    );
+  }, [discipline]);
 
   const byDay = useMemo(() => {
     return active
@@ -18,25 +36,28 @@ export default function Schedule() {
   }, [active, tz]);
 
   const tzLabel =
-    TIMEZONE_OPTIONS.find((t) => t.value === tz)?.label ?? tz.replace(/_/g, ' ');
+    timezoneList.find((t) => t.value === tz)?.label ?? tz.replace(/_/g, ' ');
+
+  const disciplines: DisciplineFilter[] = ['All', 'Hatha', 'Meditation', 'Breathwork'];
 
   return (
-    <section id="schedule" className="scroll-mt-24 relative overflow-hidden bg-forest grain">
-      <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+    <section id="schedule" className="scroll-mt-24 relative overflow-hidden bg-forest text-ivory grain">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 py-24 md:py-32">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-8">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <SectionLabel light>Class Schedule</SectionLabel>
+              <SectionLabel light>Weekly Class Rhythm</SectionLabel>
               <h2 className="mt-4 max-w-xl font-display text-4xl font-medium text-ivory md:text-6xl">
-                Weekly rhythm, your local time.
+                Live from Rishikesh, in your local time.
               </h2>
-              <p className="mt-4 max-w-md text-sm text-ivory/60">
-                Classes are held live in {content.schedule.timezoneLabel}. Times below are shown in
-                your selected timezone.
+              <p className="mt-4 max-w-lg text-sm leading-relaxed text-ivory/75">
+                All group sessions originate live in {content.schedule.timezoneLabel}. Select your
+                city or discipline below to view converted times.
               </p>
             </div>
-            <div className="flex items-center gap-3">
-              <Globe2 size={16} className="text-sage-light" />
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Globe2 size={16} className="shrink-0 text-sage-light" aria-hidden="true" />
               <label htmlFor="schedule-tz" className="sr-only">
                 Select timezone
               </label>
@@ -44,9 +65,9 @@ export default function Schedule() {
                 id="schedule-tz"
                 value={tz}
                 onChange={(e) => setTz(e.target.value)}
-                className="border border-ivory/30 bg-transparent px-4 py-3 text-[12px] uppercase tracking-widest2 text-ivory focus:border-ivory focus:outline-none [&>option]:text-charcoal"
+                className="min-h-[44px] border border-ivory/35 bg-forest-deep/60 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-widest2 text-ivory focus:border-ivory focus:outline-none [&>option]:bg-ivory [&>option]:text-charcoal"
               >
-                {TIMEZONE_OPTIONS.map((t) => (
+                {timezoneList.map((t) => (
                   <option key={t.value} value={t.value}>
                     {t.label}
                   </option>
@@ -54,41 +75,101 @@ export default function Schedule() {
               </select>
             </div>
           </div>
+
+          {/* Interactive Discipline Filter Tabs */}
+          <div
+            className="mt-10 flex flex-wrap gap-2 border-b border-ivory/15 pb-6"
+            role="group"
+            aria-label="Filter classes by discipline"
+          >
+            {disciplines.map((d) => {
+              const isSelected = discipline === d;
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => setDiscipline(d)}
+                  aria-pressed={isSelected}
+                  className={`min-h-[40px] border px-4 py-2 text-[11px] font-semibold uppercase tracking-widest2 transition-colors duration-200 whitespace-nowrap ${
+                    isSelected
+                      ? 'border-ivory bg-ivory text-forest'
+                      : 'border-ivory/25 text-ivory/80 hover:border-ivory/60 hover:text-ivory'
+                  }`}
+                >
+                  {d === 'All' ? 'All Practices' : d}
+                </button>
+              );
+            })}
+          </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-px bg-ivory/10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-px bg-ivory/15 sm:grid-cols-2 lg:grid-cols-3">
           {dayNames.map((day, dayIdx) => {
             const classes = byDay.filter((c) => c.day === dayIdx);
             return (
-              <Reveal key={day} delay={dayIdx * 60} className="bg-forest p-6 md:p-8">
-                <p className="eyebrow text-sage-light">{day}</p>
-                {classes.length === 0 ? (
-                  <p className="mt-4 text-sm text-ivory/40">Rest / personal practice</p>
-                ) : (
-                  <ul className="mt-4 space-y-4">
-                    {classes.map((c) => (
-                      <li key={c.id}>
-                        <p className="font-display text-2xl text-ivory">{c.converted.time}</p>
-                        <p className="text-sm text-ivory/70">{c.name}</p>
-                        <p className="mt-1 text-[11px] uppercase tracking-widest2 text-ivory/45">
-                          {c.level}
-                          {dayShiftLabel(c.converted.dayShift)
-                            ? ` · ${dayShiftLabel(c.converted.dayShift)}`
-                            : ''}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </Reveal>
+              <div key={day} className="flex flex-col justify-between bg-forest p-6 md:p-8">
+                <div>
+                  <p className="eyebrow text-sage-light">{day}</p>
+                  {classes.length === 0 ? (
+                    <p className="mt-5 text-sm text-ivory/60">Rest &amp; personal study</p>
+                  ) : (
+                    <ul className="mt-5 space-y-6">
+                      {classes.map((c) => {
+                        const shift = dayShiftLabel(c.converted.dayShift);
+                        const practiceQuery =
+                          c.discipline === 'Hatha'
+                            ? 'Yoga Asana'
+                            : c.discipline === 'Meditation'
+                              ? 'Meditation'
+                              : 'Breathwork · Pranayama';
+                        return (
+                          <li key={c.id} className="border-t border-ivory/10 pt-4 first:border-t-0 first:pt-0">
+                            <div className="flex items-baseline justify-between gap-4">
+                              <p className="font-display text-3xl tabular-nums text-ivory">
+                                {c.converted.time}
+                              </p>
+                              <span className="text-[11px] uppercase tracking-widest2 tabular-nums text-sage-light">
+                                {c.time} IST
+                              </span>
+                            </div>
+                            <p className="mt-1 text-base font-medium text-ivory/95">{c.name}</p>
+                            <p className="mt-1 text-[11px] uppercase tracking-widest2 text-ivory/70">
+                              {c.duration} · {c.level}
+                              {shift ? ` · ${shift}` : ''}
+                            </p>
+                            <Link
+                              to={`/book?practice=${encodeURIComponent(practiceQuery)}&time=${encodeURIComponent(c.converted.time)}`}
+                              className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest2 text-sage-light transition-colors hover:text-ivory"
+                            >
+                              Enquire <ArrowRight size={11} />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              </div>
             );
           })}
         </div>
 
-        <Reveal delay={200}>
-          <p className="mt-10 text-xs text-ivory/50">
-            Times shown for {tzLabel}. Class availability may vary — confirm when you enquire.
-          </p>
+        <Reveal delay={150}>
+          <div className="mt-8 flex flex-col justify-between gap-4 text-xs text-ivory/75 sm:flex-row sm:items-center">
+            <p>
+              Showing times in <span className="text-ivory">{tzLabel}</span>. Private 1-to-1
+              sessions can also be scheduled outside group hours.
+            </p>
+            {tz !== detectedTz && (
+              <button
+                type="button"
+                onClick={() => setTz(detectedTz)}
+                className="self-start text-[11px] uppercase tracking-widest2 text-sage-light underline underline-offset-4 hover:text-ivory"
+              >
+                Reset to detected timezone
+              </button>
+            )}
+          </div>
         </Reveal>
       </div>
     </section>
